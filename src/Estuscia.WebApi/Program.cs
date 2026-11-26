@@ -190,6 +190,10 @@ builder.Services.AddCors(options =>
 });
 
 
+builder.Services.AddScoped<
+    IDatabaseBackupService,
+    DatabaseBackupService>();
+
 
 // ============================================================
 // MVC / SWAGGER

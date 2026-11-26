@@ -43,6 +43,9 @@ public class AppDbContext : DbContext, IAppDbContext
     public DbSet<TenantCompanyProfile> TenantCompanyProfiles => 
         Set<TenantCompanyProfile>();
 
+    public DbSet<DatabaseBackupHistory> DatabaseBackupHistories =>
+    Set<DatabaseBackupHistory>();
+
     // ============================================================
     // PERMISSIONS
     // ============================================================
@@ -1387,6 +1390,51 @@ public class AppDbContext : DbContext, IAppDbContext
                 e.UserId,
                 e.Date
             });
+
+
+        // ========================================================
+        // DATABASE BACKUP HISTORY
+        // GLOBAL SYSTEM-LEVEL DATA
+        // NOT TENANT-SCOPED
+        // ========================================================
+
+        modelBuilder.Entity<DatabaseBackupHistory>(entity =>
+        {
+            entity.ToTable("DatabaseBackupHistories");
+
+            entity.HasKey(x => x.Id);
+
+            entity.Property(x => x.DatabaseName)
+                .HasMaxLength(128)
+                .IsRequired();
+
+            entity.Property(x => x.FileName)
+                .HasMaxLength(255)
+                .IsRequired();
+
+            entity.Property(x => x.S3ObjectKey)
+                .HasMaxLength(1000)
+                .IsRequired();
+
+            entity.Property(x => x.Status)
+                .HasMaxLength(30)
+                .IsRequired();
+
+            entity.Property(x => x.ProgressPercent)
+                .IsRequired();
+
+            entity.Property(x => x.StartedAtUtc)
+                .IsRequired();
+
+            entity.Property(x => x.IsFileAvailable)
+                .HasDefaultValue(false);
+
+            entity.HasIndex(x => x.StartedAtUtc);
+
+            entity.HasIndex(x => x.Status);
+
+            entity.HasIndex(x => x.RdsTaskId);
+        });
 
 
         // ========================================================

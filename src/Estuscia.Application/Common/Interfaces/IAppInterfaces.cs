@@ -52,6 +52,7 @@ public interface IAppDbContext
     DbSet<InvestmentSlab> InvestmentSlabs { get; }
     DbSet<KnowledgeVideo> KnowledgeVideos { get; }
     DbSet<AuditLog> AuditLogs { get; }
+    DbSet<DatabaseBackupHistory> DatabaseBackupHistories { get; }
 
     // ============================================================
     // SAVE
